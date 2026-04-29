@@ -389,6 +389,7 @@
         }, false);
 
         function handleGesture() {
+            if (isDrawerOpen) return; // Prevent swipe when drawer is open
             if (touchEndX < touchStartX - 50) {
                 // Swipe Left -> Next
                 nextSlide();
