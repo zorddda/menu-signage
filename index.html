@@ -150,6 +150,27 @@
             font-size: 8vmin;
             cursor: pointer;
         }
+        .detail-price {
+            font-size: 6vmin;
+            color: #ffcc00;
+            margin-bottom: 4vh;
+            font-weight: bold;
+        }
+        .detail-section {
+            margin-bottom: 5vh;
+        }
+        .detail-section h3 {
+            font-size: 4vmin;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 1.5vh;
+            letter-spacing: 1px;
+        }
+        .detail-section p {
+            font-size: 3vmin;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
@@ -207,6 +228,43 @@
         </div>
     </div>
     <script>
+        const itemDetails = [
+            {
+                title: "Món ngon số 1",
+                price: "150,000đ",
+                ingredients: "Cá hồi tươi, Gạo Nhật, Rong biển, Sốt đặc biệt",
+                story: "Món ăn được lấy cảm hứng từ vùng biển Hokkaido, mang đến hương vị tinh khiết và tươi mới của đại dương.",
+                chef: "Đầu bếp Nguyễn Văn A - 15 năm kinh nghiệm món Nhật."
+            },
+            {
+                title: "Món ngon số 2",
+                price: "220,000đ",
+                ingredients: "Bò Wagyu, Nấm Truffle, Măng tây",
+                story: "Sự kết hợp hoàn hảo giữa thịt bò thượng hạng và hương thơm nồng nàn của nấm rừng.",
+                chef: "Đầu bếp Trần Thị B - Chuyên gia ẩm thực Fusion."
+            },
+            {
+                title: "Món ngon số 3",
+                price: "180,000đ",
+                ingredients: "Tôm hùm, Bơ tỏi, Chanh vàng",
+                story: "Hương vị béo ngậy của tôm hùm hòa quyện cùng sốt bơ tỏi đặc trưng.",
+                chef: "Đầu bếp Lê Văn C"
+            },
+            {
+                title: "Món ngon số 4",
+                price: "120,000đ",
+                ingredients: "Gà ta, Thảo mộc, Mật ong",
+                story: "Món gà nướng thảo mộc truyền thống với lớp da giòn rụm thơm lừng.",
+                chef: "Đầu bếp Phạm Văn D"
+            },
+            {
+                title: "Món ngon số 5",
+                price: "95,000đ",
+                ingredients: "Rau củ hữu cơ, Sốt mè rang",
+                story: "Món salad tươi mát dành cho những thực khách yêu thích sự nhẹ nhàng.",
+                chef: "Đầu bếp Hoàng Thị E"
+            }
+        ];
         let currentIndex = 0;
         const totalSlides = 5;
         const inner = document.getElementById('carousel-inner');
