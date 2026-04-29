@@ -65,6 +65,28 @@
             line-height: 1.4;
             opacity: 0.9;
         }
+        .dots-container {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active {
+            width: 40px;
+            border-radius: 10px;
+            background: white;
+        }
     </style>
 </head>
 <body>
@@ -111,6 +133,46 @@
                 </div>
             </div>
         </div>
+        <div class="dots-container" id="dots-container"></div>
     </div>
+    <script>
+        let currentIndex = 0;
+        const totalSlides = 5;
+        const inner = document.getElementById('carousel-inner');
+        const dotsContainer = document.getElementById('dots-container');
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateCarousel() {
+            inner.style.transform = `translateX(-${currentIndex * 1080}px)`;
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            resetAutoplay();
+        }
+
+        let autoplay = setInterval(nextSlide, 6000);
+
+        function resetAutoplay() {
+            clearInterval(autoplay);
+            autoplay = setInterval(nextSlide, 6000);
+        }
+    </script>
 </body>
 </html>
