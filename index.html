@@ -14,8 +14,9 @@
         body {
             overflow: hidden;
             background: #000;
-            width: 1080px;
-            height: 1920px;
+            width: 100vw;
+            height: 100vh;
+            touch-action: pan-y;
         }
         .carousel-container {
             width: 100%;
@@ -29,8 +30,8 @@
             transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .slide {
-            width: 1080px;
-            height: 1920px;
+            width: 100vw;
+            height: 100vh;
             flex-shrink: 0;
             position: relative;
         }
@@ -49,9 +50,9 @@
         }
         .content {
             position: absolute;
-            bottom: 120px;
-            left: 60px;
-            right: 60px;
+            bottom: 8vh;
+            left: 5vw;
+            right: 5vw;
             color: white;
             opacity: 0;
         }
@@ -63,55 +64,37 @@
             animation: fadeIn 1s ease-out forwards;
         }
         .content h1 {
-            font-size: 80px;
-            margin-bottom: 20px;
+            font-size: 8vmin;
+            margin-bottom: 2vh;
             text-transform: uppercase;
             letter-spacing: 2px;
         }
         .content p {
-            font-size: 36px;
+            font-size: 3.5vmin;
             line-height: 1.4;
             opacity: 0.9;
         }
         .dots-container {
             position: absolute;
-            bottom: 50px;
+            bottom: 3vh;
             left: 0;
             width: 100%;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 1.5vw;
         }
         .dot {
-            width: 15px;
-            height: 15px;
+            width: 1.5vmin;
+            height: 1.5vmin;
             border-radius: 50%;
             background: rgba(255,255,255,0.4);
             cursor: pointer;
             transition: 0.3s;
         }
         .dot.active {
-            width: 40px;
-            border-radius: 10px;
+            width: 4vmin;
+            border-radius: 1vmin;
             background: white;
-        }
-
-        @media (max-height: 1919px), (max-width: 1079px) {
-            body {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100vh;
-                width: 100vw;
-                background: #222;
-            }
-            .carousel-container {
-                width: 1080px;
-                height: 1920px;
-                transform: scale(0.4); /* Scale down for desktop viewing */
-                transform-origin: center;
-                box-shadow: 0 0 50px rgba(0,0,0,0.5);
-            }
         }
     </style>
 </head>
@@ -176,7 +159,7 @@
         }
 
         function updateCarousel() {
-            inner.style.transform = `translateX(-${currentIndex * 1080}px)`;
+            inner.style.transform = `translateX(-${currentIndex * 100 / totalSlides}%)`;
             
             document.querySelectorAll('.slide').forEach((slide, index) => {
                 slide.classList.toggle('active', index === currentIndex);
@@ -212,11 +195,11 @@
         let touchEndX = 0;
 
         document.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
+            touchStartX = e.changedTouches[0].clientX;
         }, false);
 
         document.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
+            touchEndX = e.changedTouches[0].clientX;
             handleGesture();
         }, false);
 

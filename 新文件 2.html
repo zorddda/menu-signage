@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美食探索</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+}
+
+.carousel {
+  display: flex;
+  height: 100vh;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100vh;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+}
+
+.content {
+  position: absolute;
+  bottom: 80px;
+  left: 40px;
+  color: white;
+  max-width: 500px;
+}
+
+.content h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.content p {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.nav-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 20px;
+}
+
+button {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: white;
+  font-size: 28px;
+  padding: 12px 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.dots {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 5px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.dot.active {
+  width: 20px;
+  background: white;
+}
+
+.title {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  color: white;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">🍣 美食探索 Food Explorer</div>
+
+<div class="carousel" id="carousel">
+
+  <div class="slide">
+    <img src="https://imgcp.aacdn.jp/img-a/1200/900/global-aaj-front/article/2018/02/5a96955e67d36_5a96954e14a47_33320052.jpg">
+    <div class="overlay"></div>
+    <div class="content">
+      <h2>壽司</h2>
+      <p>精緻的日式料理，融合新鮮魚生與職人技藝，呈現最純粹的美味。</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="https://image.kkday.com/v2/image/get/s1.kkday.com/product_165006/20240318081647_pYDrK/jpg">
+    <div class="overlay"></div>
+    <div class="content">
+      <h2>拉麵</h2>
+      <p>濃郁湯頭與彈牙麵條交織出的完美組合，是深夜最療癒的選擇。</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <img src="https://rimage.savorjapan.com/svj/image/discover_oishii_japan/5513/article_341745_w640z.jpg">
+    <div class="overlay"></div>
+    <div class="content">
+      <h2>燒肉</h2>
+      <p>炭火燒烤的香氣撲鼻而來，搭配醬汁與米飯，令人無法抗拒。</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav-buttons">
+  <button onclick="prev()">❮</button>
+  <button onclick="next()">❯</button>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<script>
+let index = 0;
+const carousel = document.getElementById("carousel");
+const total = document.querySelectorAll(".slide").length;
+const dotsContainer = document.getElementById("dots");
+
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement("span");
+  dot.classList.add("dot");
+  if (i === 0) dot.classList.add("active");
+  dot.onclick = () => {
+    index = i;
+    update();
+  };
+  dotsContainer.appendChild(dot);
+}
+
+function update() {
+  carousel.style.transform = `translateX(-${index * 100}%)`;
+
+  document.querySelectorAll(".dot").forEach((d, i) => {
+    d.classList.toggle("active", i === index);
+  });
+}
+
+function next() {
+  index = (index + 1) % total;
+  update();
+}
+
+function prev() {
+  index = (index - 1 + total) % total;
+  update();
+}
+
+let startX = 0;
+
+document.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchend", e => {
+  let diff = startX - e.changedTouches[0].clientX;
+  if (diff > 50) next();
+  if (diff < -50) prev();
+});
+
+setInterval(next, 5000);
+</script>
+
+</body>
+</html>
