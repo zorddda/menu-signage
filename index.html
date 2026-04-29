@@ -340,7 +340,7 @@
             drawer.classList.add('active');
             overlay.classList.add('active');
             clearInterval(autoplay); // Pause autoplay
-            if (typeof startInactivityTimer === 'function') startInactivityTimer();
+            startInactivityTimer();
         }
 
         function closeDrawer() {
@@ -348,7 +348,7 @@
             drawer.classList.remove('active');
             overlay.classList.remove('active');
             resetAutoplay(); // Resume autoplay
-            if (typeof stopInactivityTimer === 'function') stopInactivityTimer();
+            stopInactivityTimer();
         }
 
         // Event Listeners
@@ -358,6 +358,23 @@
 
         closeBtn.onclick = closeDrawer;
         overlay.onclick = closeDrawer;
+
+        let inactivityTimer;
+        const TIMEOUT_DURATION = 5 * 60 * 1000; // 5 minutes
+
+        function startInactivityTimer() {
+            stopInactivityTimer();
+            inactivityTimer = setTimeout(() => {
+                if (isDrawerOpen) closeDrawer();
+            }, TIMEOUT_DURATION);
+        }
+
+        function stopInactivityTimer() {
+            clearTimeout(inactivityTimer);
+        }
+
+        // Reset timer on any touch inside the drawer
+        drawer.addEventListener('touchstart', startInactivityTimer);
 
         let touchStartX = 0;
         let touchEndX = 0;
