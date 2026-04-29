@@ -53,6 +53,14 @@
             left: 60px;
             right: 60px;
             color: white;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide.active .content {
+            animation: fadeIn 1s ease-out forwards;
         }
         .content h1 {
             font-size: 80px;
@@ -86,6 +94,24 @@
             width: 40px;
             border-radius: 10px;
             background: white;
+        }
+
+        @media (max-height: 1919px), (max-width: 1079px) {
+            body {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                width: 100vw;
+                background: #222;
+            }
+            .carousel-container {
+                width: 1080px;
+                height: 1920px;
+                transform: scale(0.4); /* Scale down for desktop viewing */
+                transform-origin: center;
+                box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            }
         }
     </style>
 </head>
@@ -151,10 +177,18 @@
 
         function updateCarousel() {
             inner.style.transform = `translateX(-${currentIndex * 1080}px)`;
+            
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentIndex);
+            });
+
             document.querySelectorAll('.dot').forEach((dot, index) => {
                 dot.classList.toggle('active', index === currentIndex);
             });
         }
+
+        // Initialize carousel
+        updateCarousel();
 
         function nextSlide() {
             currentIndex = (currentIndex + 1) % totalSlides;
