@@ -311,6 +311,54 @@
             autoplay = setInterval(nextSlide, 6000);
         }
 
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const closeBtn = document.getElementById('drawer-close');
+        const drawerContent = document.getElementById('drawer-content');
+        let isDrawerOpen = false;
+
+        function openDrawer() {
+            isDrawerOpen = true;
+            const data = itemDetails[currentIndex];
+            drawerContent.innerHTML = `
+                <h1 style="font-size: 8vmin; margin-bottom: 1vh;">${data.title}</h1>
+                <div class="detail-price">${data.price}</div>
+                <div class="detail-section">
+                    <h3>Nguyên liệu</h3>
+                    <p>${data.ingredients}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Câu chuyện</h3>
+                    <p>${data.story}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Đầu bếp</h3>
+                    <p>${data.chef}</p>
+                </div>
+            `;
+            
+            drawer.classList.add('active');
+            overlay.classList.add('active');
+            clearInterval(autoplay); // Pause autoplay
+            if (typeof startInactivityTimer === 'function') startInactivityTimer();
+        }
+
+        function closeDrawer() {
+            isDrawerOpen = false;
+            drawer.classList.remove('active');
+            overlay.classList.remove('active');
+            resetAutoplay(); // Resume autoplay
+            if (typeof stopInactivityTimer === 'function') stopInactivityTimer();
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.slide').forEach(slide => {
+            slide.onclick = openDrawer;
+        });
+
+        closeBtn.onclick = closeDrawer;
+        overlay.onclick = closeDrawer;
+
         let touchStartX = 0;
         let touchEndX = 0;
 
