@@ -173,6 +173,32 @@
             clearInterval(autoplay);
             autoplay = setInterval(nextSlide, 6000);
         }
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        function handleGesture() {
+            if (touchEndX < touchStartX - 50) {
+                // Swipe Left -> Next
+                nextSlide();
+                resetAutoplay();
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swipe Right -> Prev
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+                resetAutoplay();
+            }
+        }
     </script>
 </body>
 </html>
